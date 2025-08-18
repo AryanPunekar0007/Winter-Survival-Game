@@ -12,6 +12,14 @@ import edu.monash.fit2099.engine.displays.Menu;
  * @author Adrian Kristanto
  */
 public class Player extends Actor {
+    private int hydration = 20;
+    private int warmth = 30;
+    private boolean hasBedroll = true;
+    private boolean hasBedrollDropped = false;
+    private boolean isSleeping = false;
+    private int drinkBottle = 5;
+
+
     /**
      * Constructor.
      *
