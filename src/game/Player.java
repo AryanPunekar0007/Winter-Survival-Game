@@ -32,6 +32,57 @@ public class Player extends Actor {
         this.setIntrinsicWeapon(new BareFist());
     }
 
+    // Getter for each attribute
+    public int getHydration() {
+        return hydration;
+    }
+
+    public int getWarmth() {
+        return warmth;
+    }
+
+    public boolean getHasBedroll() {
+        return hasBedroll;
+    }
+
+    public boolean getHasBedrollDropped() {
+        return  hasBedrollDropped;
+    }
+
+    public boolean isSleeping() {
+        return isSleeping;
+    }
+
+    public int getDrinkBottle() {
+        return drinkBottle;
+    }
+
+
+    // Setter for methods (so each time player moves, these could be called)
+    public void decreaseHydration() {
+        hydration -= 1;
+    }
+
+    public void decreaseWarmth() {
+        warmth -= 1;
+    }
+
+    public void drink() {
+        hydration += 4;     //increase thirst level by 4
+        drinkBottle -= 1;   // decrease bottle use by 1
+    }
+
+    public void checkSleep(boolean sleeping) {  // need to pass as a parameter for boolean
+        isSleeping = sleeping;
+    }
+
+    public void dropBedroll() {
+        hasBedroll = false;
+        hasBedrollDropped = true;
+    }
+
+
+
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         // Handle multi-turn Actions
