@@ -2,17 +2,10 @@ package game;
 
 import edu.monash.fit2099.engine.items.Item;
 
-public class Bedroll {
-    private PortableItem portableItem;
+public class Bedroll extends  Item {
 
-    // Constructor
     public Bedroll() {
-        this.portableItem = new PortableItem("Bedroll", '=');
-    }
-
-    // Getter
-    public PortableItem getPortableItem() {
-        return portableItem;
+        super("Bedroll", '=', true);
     }
 
 }

@@ -35,8 +35,6 @@ public class Player extends Actor {
         this.setIntrinsicWeapon(new BareFist());
         this.bottle = new Bottle();
         this.bedroll = new Bedroll();
-        addItemToInventory(bottle.getPortableItem());
-        addItemToInventory(bedroll.getPortableItem());
     }
 
     // Getters
@@ -101,19 +99,16 @@ public class Player extends Actor {
         }
 
 
-        // need sleeping action
-//        actions.add(new Sleep(this));
-
-
-        // need bedroll action
-
-
-
-        // only decrease warmth and hydration when not sleeping
-        if (!isSleeping) {
+        // need sleeping action USED AI FOR THIS NEED TO ACKNOWLEDGE
+        if (!(lastAction instanceof Sleep)) {
             decreaseHydration();
             decreaseWarmth();
         }
+
+
+        // NEED TO ADD SOMETHING TO DROP THE BEDROLL
+
+
 
 
         // return/print the console menu
