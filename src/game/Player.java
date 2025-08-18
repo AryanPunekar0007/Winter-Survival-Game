@@ -57,7 +57,7 @@ public class Player extends Actor {
     public void drink() {
         if (drinkBottle > 0) {
 
-            hydration += 4;     //increase thirst level by 4
+            hydration += 5;     //increase thirst level by 5, cancelling out the 1
             drinkBottle -= 1;
 
             if (hydration > 20) {   // cap at 20
@@ -87,16 +87,13 @@ public class Player extends Actor {
         // implement logic for dead actor
         if (hydration <= 0 || warmth <= 0) {
             display.println("Explorer is unconscious! You lost.");
-
-            DoNothingAction gameOver = new DoNothingAction();
-            return gameOver;
+            System.exit(0);
         }
 
-        // only decrease warmth and hydration when not sleeping
-        if (!isSleeping) {
-            decreaseHydration();
-            decreaseWarmth();
-        }
+
+        // Display stats
+        display.println("Hitpoints: " + "Hydration: " + hydration + ", Warmth: " + warmth);
+
 
         // need drinking action
         if (drinkBottle > 0) {
@@ -112,8 +109,12 @@ public class Player extends Actor {
 
 
 
-        // Display stats
-        display.println("Hitpoints: " + "Hydration: " + hydration + ", Warmth: " + warmth);
+        // only decrease warmth and hydration when not sleeping
+        if (!isSleeping) {
+            decreaseHydration();
+            decreaseWarmth();
+        }
+
 
         // return/print the console menu
         Menu menu = new Menu(actions);
