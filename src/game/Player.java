@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.items.DropAction;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
 
@@ -33,8 +34,8 @@ public class Player extends Actor {
     public Player(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         this.setIntrinsicWeapon(new BareFist());
-        this.bottle = new Bottle();
-        this.bedroll = new Bedroll();
+        this.addItemToInventory(new Bedroll());
+        this.addItemToInventory(new Bottle());
     }
 
     // Getters
@@ -99,14 +100,14 @@ public class Player extends Actor {
         }
 
 
+        // need bedroll action
+
+
         // need sleeping action USED AI FOR THIS NEED TO ACKNOWLEDGE
         if (!(lastAction instanceof Sleep)) {
             decreaseHydration();
             decreaseWarmth();
         }
-
-
-        // NEED TO ADD SOMETHING TO DROP THE BEDROLL
 
 
 
