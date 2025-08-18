@@ -2,6 +2,7 @@ package game;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
@@ -14,6 +15,8 @@ import edu.monash.fit2099.engine.displays.Menu;
 public class Player extends Actor {
     private int hydration = 20;
     private int warmth = 30;
+    private Bottle bottle;
+    private Bedroll bedroll;
     private boolean hasBedroll = true;
     private boolean hasBedrollDropped = false;
     private boolean isSleeping = false;
@@ -30,29 +33,13 @@ public class Player extends Actor {
     public Player(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         this.setIntrinsicWeapon(new BareFist());
+        this.bottle = new Bottle();
+        this.bedroll = new Bedroll();
+        addItemToInventory(bottle.getPortableItem());
+        addItemToInventory(bedroll.getPortableItem());
     }
 
-    // Getter for each attribute
-    public int getHydration() {
-        return hydration;
-    }
-
-    public int getWarmth() {
-        return warmth;
-    }
-
-    public boolean getHasBedroll() {
-        return hasBedroll;
-    }
-
-    public boolean getHasBedrollDropped() {
-        return  hasBedrollDropped;
-    }
-
-    public boolean isSleeping() {
-        return isSleeping;
-    }
-
+    // Getters
     public int getDrinkBottle() {
         return drinkBottle;
     }
@@ -68,8 +55,16 @@ public class Player extends Actor {
     }
 
     public void drink() {
-        hydration += 4;     //increase thirst level by 4
-        drinkBottle -= 1;   // decrease bottle use by 1
+        if (drinkBottle > 0) {
+
+            hydration += 4;     //increase thirst level by 4
+            drinkBottle -= 1;
+
+            if (hydration > 20) {   // cap at 20
+                hydration = 20;
+            }
+
+        }
     }
 
     public void checkSleep(boolean sleeping) {  // need to pass as a parameter for boolean
@@ -88,6 +83,37 @@ public class Player extends Actor {
         // Handle multi-turn Actions
         if (lastAction.getNextAction() != null)
             return lastAction.getNextAction();
+
+        // implement logic for dead actor
+        if (hydration <= 0 || warmth <= 0) {
+            display.println("Explorer is unconscious! You lost.");
+
+            DoNothingAction gameOver = new DoNothingAction();
+            return gameOver;
+        }
+
+        // only decrease warmth and hydration when not sleeping
+        if (!isSleeping) {
+            decreaseHydration();
+            decreaseWarmth();
+        }
+
+        // need drinking action
+        if (drinkBottle > 0) {
+            actions.add(new Drink(this));
+        }
+
+
+        // need sleeping action
+//        actions.add(new Sleep(this));
+
+
+        // need bedroll action
+
+
+
+        // Display stats
+        display.println("Hitpoints: " + "Hydration: " + hydration + ", Warmth: " + warmth);
 
         // return/print the console menu
         Menu menu = new Menu(actions);
