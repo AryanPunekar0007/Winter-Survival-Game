@@ -35,21 +35,33 @@ public class Player extends Actor {
         this.addItemToInventory(new Bottle());
     }
 
-    // Getters
+    /**
+     * Gets the current amount of water in the obttle
+     * @return
+     */
     public int getDrinkBottle() {
         return drinkBottle;
     }
 
 
-    // Setter for methods (so each time player moves, these could be called)
+    /**
+     * Decreases the players hydration level by one each turn (unless sleeping)
+     */
     public void decreaseHydration() {
         hydration -= 1;
     }
 
+    /**
+     * Decreases the players warmth level by one each turn (unless sleeping)
+     */
     public void decreaseWarmth() {
         warmth -= 1;
     }
 
+    /**
+     * Allows the player to drink from their bottle, restoring hydration
+     * The player can use this at most 5 times
+     */
     public void drink() {
         if (drinkBottle > 0) {
 
@@ -64,7 +76,20 @@ public class Player extends Actor {
     }
 
 
-
+    /**
+     * Handles the players turn logic
+     * Checks conditions of hydration/warmth levels
+     * Adds available actions
+     * Decreases hydration and warmth while moving
+     * Displays/updated stats
+     *
+     * @param actions collection of possible Actions for this Actor
+     * @param lastAction The Action this Actor took last turn. Can do
+     * interesting things in conjunction with Action.getNextAction()
+     * @param map the map containing the Actor
+     * @param display the I/O object to which messages may be written
+     * @return
+     */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         // Handle multi-turn Actions
