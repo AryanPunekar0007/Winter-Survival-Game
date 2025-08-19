@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 
 public class Bedroll extends  Item {
 
@@ -12,15 +13,15 @@ public class Bedroll extends  Item {
         super("Bedroll", '=', true);
     }
 
-    public ActionList allowableActions(Actor actor, GameMap map) {
+    @Override
+    public ActionList allowableActions(Location location) {
         ActionList actions = new ActionList();
 
 
-        //only sleep when bedroll is on the ground
-        if (!actor.getItemInventory().contains(this))   {   //doesnt contain bedroll, meaning on the ground
+        //only sleep when the actor is standing on it
+        if (location.containsAnActor()) {
             actions.add(new Sleep());
         }
-
         return actions;
     }
 

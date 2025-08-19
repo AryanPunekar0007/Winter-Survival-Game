@@ -16,11 +16,8 @@ import edu.monash.fit2099.engine.displays.Menu;
 public class Player extends Actor {
     private int hydration = 20;
     private int warmth = 30;
-    private Bottle bottle;
-    private Bedroll bedroll;
-    private boolean hasBedroll = true;
-    private boolean hasBedrollDropped = false;
-    private boolean isSleeping = false;
+    private int hitpoints = 100;
+
     private int drinkBottle = 5;
 
 
@@ -66,15 +63,6 @@ public class Player extends Actor {
         }
     }
 
-    public void checkSleep(boolean sleeping) {  // need to pass as a parameter for boolean
-        isSleeping = sleeping;
-    }
-
-    public void dropBedroll() {
-        hasBedroll = false;
-        hasBedrollDropped = true;
-    }
-
 
 
     @Override
@@ -91,7 +79,7 @@ public class Player extends Actor {
 
 
         // Display stats
-        display.println("Hitpoints: " + "Hydration: " + hydration + ", Warmth: " + warmth);
+        display.println("Hitpoints: " + hitpoints + "Hydration: " + hydration + ", Warmth: " + warmth);
 
 
         // need drinking action
@@ -100,7 +88,6 @@ public class Player extends Actor {
         }
 
 
-        // need bedroll action
 
 
         // need sleeping action USED AI FOR THIS NEED TO ACKNOWLEDGE

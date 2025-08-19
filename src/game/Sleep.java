@@ -19,7 +19,7 @@ public class Sleep extends Action {
 
         if (turnsLeft > 0) {
             turnsLeft -= 1;
-            return "Shhh... " + actor + " is sleeping right now. You've got " + turnsLeft + "turns left";
+            return "Shhh... " + actor + " is sleeping right now. You've got " + turnsLeft + " turns left";
 
         }
 
