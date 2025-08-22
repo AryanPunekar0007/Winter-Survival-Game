@@ -116,7 +116,7 @@ public class Player extends Actor {
 
 
         // need sleeping action USED AI FOR THIS NEED TO ACKNOWLEDGE
-        if (!(lastAction instanceof Sleep)) {
+        if (lastAction.getNextAction() == null) {
             decreaseHydration();
             decreaseWarmth();
         }
