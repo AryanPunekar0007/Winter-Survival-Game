@@ -14,6 +14,7 @@ public class WanderBehaviour implements Behaviour {
     private final Random num = new Random();
 
 
+    @Override
     public Action generateAction(Actor actor, GameMap map) {
         List<Exit> exits = map.locationOf(actor).getExits();
 
