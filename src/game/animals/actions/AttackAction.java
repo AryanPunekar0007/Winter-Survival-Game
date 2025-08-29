@@ -3,43 +3,39 @@ package game.animals.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.weapons.Weapon;
 
 import java.util.Random;
 
 public class AttackAction extends Action {
-
     private final Actor prey;
-    private final int damage;
-    private final int hitRate;
-    private Random num = new Random();
+    private final Weapon weapon;
 
-    public AttackAction(Actor prey, int damage, int hitRate) {
+
+    public AttackAction(Actor prey, Weapon weapon) {
         this.prey = prey;
-        this.damage = damage;
-        this.hitRate = hitRate;
+        this.weapon = weapon;
     }
+
 
     @Override
     public String execute(Actor actor, GameMap map) {
+        String result = weapon.attack(actor, prey, map);
+        if (!prey.isConscious()) { map.removeActor(prey);
 
-        // if the number is less than 100, then the animal hits
-        if (num.nextInt(100) < hitRate) {
-            prey.hurt(damage);
-
-            if(!prey.isConscious()) {
-                map.removeActor(prey);
-                return actor + " kills " + prey + " with an attack!";   // player dies
-            }
-
-            return actor + " attacks " + prey + " for " + damage + " damage!";
-
+            result += "\n" + prey.unconscious(actor, map);
         }
 
-        return actor + " misses " + prey + ".";
+        return result;
+
     }
 
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " attacks " + prey;
+        return actor + " attacks " + prey + " with " + weapon;
     }
+
+
 }
+
+

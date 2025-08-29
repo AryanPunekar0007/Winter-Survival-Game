@@ -104,7 +104,7 @@ public class Player extends Actor {
 
 
         // Display stats
-        display.println("Hitpoints: " + hitpoints + "Hydration: " + hydration + ", Warmth: " + warmth);
+        display.println("Hitpoints: " + hitpoints + " Hydration: " + hydration + ", Warmth: " + warmth);
 
 
         // need drinking action
