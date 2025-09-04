@@ -86,7 +86,7 @@ public abstract class Actor extends GameEntity implements Printable {
      */
     public void addNewStatistic(Enum<?> name, ActorAttribute<Integer> attribute) {
         this.attributes.put(name, attribute);
-    }a
+    }
 
     /**
      * A method for modifying the value of an attribute . An alternative
