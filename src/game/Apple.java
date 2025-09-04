@@ -16,7 +16,7 @@ public class Apple extends Fruit {
         StringBuilder result = new StringBuilder();
 
         int initialHealth = actor.getAttribute(BaseAttributes.HEALTH);
-        actor.heal(3);
+        actor.heal(4);
         int healedAmount = actor.getAttribute(BaseAttributes.HEALTH) - initialHealth;
 
         if (healedAmount > 0) {

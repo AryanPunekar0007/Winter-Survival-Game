@@ -1,8 +1,9 @@
 package game;
 
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Location;
 
-public abstract class YewberryTree extends Tree {
+public class YewberryTree extends Tree {
 
     public YewberryTree() {
 
@@ -11,10 +12,8 @@ public abstract class YewberryTree extends Tree {
     }
 
     @Override
-    protected void dropItem(Location location) {
-
-        location.addItem(new Yewberry());
-
+    protected Item createFruit() {
+        return new YewBerry();
     }
 
 }

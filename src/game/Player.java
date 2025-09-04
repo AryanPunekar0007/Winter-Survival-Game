@@ -16,8 +16,6 @@ import edu.monash.fit2099.engine.displays.Menu;
  * @author Adrian Kristanto
  */
 public class Player extends Actor {
-    private int hydration = 20;
-    private int warmth = 30;
     private int hitpoints = 100;
 
     private int drinkBottle = 5;
@@ -112,7 +110,7 @@ public class Player extends Actor {
             return lastAction.getNextAction();
 
         // implement logic for dead actor
-        if (getHydration() <= 0 || getWarmth() <= 0) {
+        if (getHydration() <= 0 || getWarmth() <= 0 || !isConscious() ) {
             display.println("Explorer is unconscious! You lost.");
             System.exit(0);
         }

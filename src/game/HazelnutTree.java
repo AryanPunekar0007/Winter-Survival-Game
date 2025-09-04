@@ -1,8 +1,9 @@
 package game;
 
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Location;
 
-public abstract class HazelnutTree extends Tree {
+public class HazelnutTree extends Tree {
 
     public HazelnutTree() {
 
@@ -11,10 +12,8 @@ public abstract class HazelnutTree extends Tree {
     }
 
     @Override
-    protected void dropItem(Location location) {
-
-        location.addItem(new Hazelnut());
-
+    protected Item createFruit() {
+        return new Hazelnut();
     }
 
 }

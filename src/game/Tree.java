@@ -1,35 +1,65 @@
 package game;
 
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 
-public abstract class Tree extends Ground {
+import java.util.List;
+import java.util.Random;
 
-    private int turns = 0;
+public class Tree extends Ground {
 
-    private final int randomDrops; // when the tree drops something
+    protected final int dropInterval;
+    protected int turnCounter = 0;
+    protected final Random random = new Random();
 
-    public Tree(char displayChar, String name, int randomDrops) {
+
+    public Tree(char displayChar, String name, int dropInterval) {
         super(displayChar, name);
-        this.randomDrops = randomDrops;
+        this.dropInterval = dropInterval;
     }
 
     @Override
     public void tick(Location location) {
+        super.tick(location);
+        turnCounter++;
 
-        super.tick(location);  // Call parent tick
-        turns++;
-
-        // If interval is > 0 and enough turns have passed, drop the item
-        if (randomDrops > 0 &&
-                turns % randomDrops == 0) {
-
-            dropItem(location);
+        if (turnCounter % dropInterval == 0) {
+            dropFruitInSurroundings(location);
         }
 
     }
 
-    protected abstract void dropItem(Location location);
+    protected void dropFruitInSurroundings(Location treeLocation) {
+
+        // Use exits to get adjacent locations
+        List<Exit> exits = treeLocation.getExits();
+
+        if (!exits.isEmpty()) {
+            Exit randomExit = exits.get(random.nextInt(exits.size()));
+            Location dropLocation = randomExit.getDestination();
+            Item fruit = createFruit();
+
+            if (fruit != null) {
+                dropLocation.addItem(fruit);
+            }
+
+        }
+
+
+
+    }
+
+    protected Item createFruit() {
+        return null;
+    }
+
+    @Override
+    public boolean canActorEnter(Actor actor) {
+        return false;
+    }
 
 
 }

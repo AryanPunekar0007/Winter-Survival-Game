@@ -21,11 +21,6 @@ public class ConsumeAction extends Action {
     public String execute(Actor actor, GameMap map) {
         String result = consumable.consume(actor);
 
-        if (consumable.providesHydration() && actor.hasAbility(Abilities.HAS_THIRST)) {
-
-            result += " (Thirst quenched)";
-        }
-
 
         actor.removeItemFromInventory(item);
         return result;
