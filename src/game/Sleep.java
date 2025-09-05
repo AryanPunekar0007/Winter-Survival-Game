@@ -37,7 +37,7 @@ public class Sleep extends Action {
 
         }
 
-        return "Well look at that. Looks like " + actor + " is fully rested.";
+        return "";
     }
 
 

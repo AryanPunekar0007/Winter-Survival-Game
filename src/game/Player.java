@@ -4,6 +4,8 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.DropAction;
 import edu.monash.fit2099.engine.positions.GameMap;
@@ -14,11 +16,11 @@ import edu.monash.fit2099.engine.displays.Menu;
  * @author Adrian Kristanto
  */
 public class Player extends Actor {
-    private int hydration = 20;
-    private int warmth = 30;
     private int hitpoints = 100;
 
     private int drinkBottle = 5;
+
+    private final HydrationState hydrationState = new HydrationState();
 
 
     /**
@@ -33,6 +35,8 @@ public class Player extends Actor {
         this.setIntrinsicWeapon(new BareFist());
         this.addItemToInventory(new Bedroll());
         this.addItemToInventory(new Bottle());
+        this.addNewStatistic(Abilities.HYDRATION, new BaseActorAttribute(20)); // Add hydration
+        this.addNewStatistic(Abilities.WARMTH, new BaseActorAttribute(30)); // Add warmth
     }
 
     /**
@@ -46,16 +50,18 @@ public class Player extends Actor {
 
     /**
      * Decreases the players hydration level by one each turn (unless sleeping)
+     *
+     * Increase thirst level, which in turn decreases hydration
      */
     public void decreaseHydration() {
-        hydration -= 1;
+        this.modifyAttribute(Abilities.HYDRATION, ActorAttributeOperation.DECREASE, 1);
     }
 
     /**
      * Decreases the players warmth level by one each turn (unless sleeping)
      */
     public void decreaseWarmth() {
-        warmth -= 1;
+        this.modifyAttribute(Abilities.WARMTH, ActorAttributeOperation.DECREASE, 1);
     }
 
     /**
@@ -63,18 +69,25 @@ public class Player extends Actor {
      * The player can use this at most 5 times
      */
     public void drink() {
-        if (drinkBottle > 0) {
-
-            hydration += 5;     //increase thirst level by 5, cancelling out the 1
+        if (getDrinkBottle() > 0) {
+            this.modifyAttribute(Abilities.HYDRATION, ActorAttributeOperation.INCREASE, 5);
             drinkBottle -= 1;
 
-            if (hydration > 20) {   // cap at 20
-                hydration = 20;
+            // Cap at maximum of 20
+            if (getHydration() > 20) {
+                this.modifyAttribute(Abilities.HYDRATION, ActorAttributeOperation.UPDATE, 20);
             }
-
         }
     }
 
+
+    public int getHydration() {
+        return this.getAttribute(Abilities.HYDRATION);
+    }
+
+    public int getWarmth() {
+        return this.getAttribute(Abilities.WARMTH);
+    }
 
     /**
      * Handles the players turn logic
@@ -97,14 +110,14 @@ public class Player extends Actor {
             return lastAction.getNextAction();
 
         // implement logic for dead actor
-        if (hydration <= 0 || warmth <= 0) {
+        if (getHydration() <= 0 || getWarmth() <= 0 || !isConscious() ) {
             display.println("Explorer is unconscious! You lost.");
             System.exit(0);
         }
 
 
         // Display stats
-        display.println("Hitpoints: " + hitpoints + " Hydration: " + hydration + ", Warmth: " + warmth);
+        display.println("Hitpoints: " + hitpoints + " Hydration: " + getHydration() + ", Warmth: " + getWarmth());
 
 
         // need drinking action
@@ -114,14 +127,11 @@ public class Player extends Actor {
 
 
 
-
         // need sleeping action USED AI FOR THIS NEED TO ACKNOWLEDGE
         if (lastAction.getNextAction() == null) {
             decreaseHydration();
             decreaseWarmth();
         }
-
-
 
 
         // return/print the console menu
