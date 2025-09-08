@@ -11,6 +11,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.TameAction;
 import game.animals.behaviour.Collect;
+import game.animals.behaviour.FollowBehaviour;
 import game.animals.behaviour.Tamable;
 import game.animals.behaviour.WanderBehaviour;
 
@@ -22,6 +23,10 @@ public class Deer extends Animal implements Tamable, Collect {
     private boolean isTamed = false;
     private Actor tamer = null;
     private final List<Item> collectedItems = new ArrayList<>();
+
+//    private final Behaviour wanderBehaviour = new WanderBehaviour();
+
+    private Behaviour followBehaviour = null;
 
 
     public Deer() {
@@ -38,6 +43,7 @@ public class Deer extends Animal implements Tamable, Collect {
     public void tame(Actor tamer) {
         this.isTamed = true;
         this.tamer = tamer;
+        this.followBehaviour = new FollowBehaviour(tamer);
     }
 
     @Override
@@ -78,6 +84,7 @@ public class Deer extends Animal implements Tamable, Collect {
 
     public void giveItems() {
 
+        // if animal is tamed, or tamer doesn't exist, or no items
         if (!isTamed || tamer == null || collectedItems.isEmpty())
             return;
 
@@ -95,6 +102,19 @@ public class Deer extends Animal implements Tamable, Collect {
         if (isTamed) {
             collectItems(map);
             giveItems();
+
+            //follow the tamer
+            if (followBehaviour != null) {
+
+                Action followAction = followBehaviour.generateAction(this, map);
+
+                if (followAction != null) {
+                    return followAction;
+                }
+
+            }
+
+
         }
 
         for (Behaviour behaviour : behaviours.values()) {
