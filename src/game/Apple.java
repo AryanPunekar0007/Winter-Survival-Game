@@ -3,9 +3,10 @@ package game;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
+import game.animals.behaviour.Tamable;
 
 
-public class Apple extends Fruit {
+public class Apple extends Fruit implements TamingItem {
 
     public Apple() {
         super("Apple", 'a');

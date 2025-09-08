@@ -5,7 +5,7 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.items.Item;
 
-public class Hazelnut extends Fruit{
+public class Hazelnut extends Fruit implements TamingItem{
 
 
     public Hazelnut() {

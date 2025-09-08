@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.Apple;
 import game.TameAction;
 import game.animals.behaviour.Collect;
 import game.animals.behaviour.FollowBehaviour;
@@ -101,9 +102,8 @@ public class Deer extends Animal implements Tamable, Collect {
     private boolean isFruit(Item item) {
         String itemName = item.toString().toLowerCase();
 
-        return itemName.contains("apple") ||
-                itemName.contains("hazelnut") ||
-                itemName.contains("yew berry"); }
+        return itemName.contains("apple");
+    }
 
 
     public void giveItems() {
@@ -173,7 +173,7 @@ public class Deer extends Animal implements Tamable, Collect {
 
         //if not already tamed
         if (!isTamed && hasApple(otherActor)) {
-            actions.add(new TameAction(this, otherActor));
+            actions.add(new TameAction(this, otherActor, new Apple()));
         }
 
         return actions;
