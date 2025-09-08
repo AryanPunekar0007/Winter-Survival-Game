@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.TameAction;
@@ -23,8 +24,6 @@ public class Deer extends Animal implements Tamable, Collect {
     private boolean isTamed = false;
     private Actor tamer = null;
     private final List<Item> collectedItems = new ArrayList<>();
-
-//    private final Behaviour wanderBehaviour = new WanderBehaviour();
 
     private Behaviour followBehaviour = null;
 
@@ -51,17 +50,34 @@ public class Deer extends Animal implements Tamable, Collect {
         return tamer;
     }
 
-
     @Override
     public void collectItems(GameMap map) {
 
         Location currentLocation = map.locationOf(this);
-        List<Item> itemsCopy = new ArrayList<>(currentLocation.getItems());
+
+        // Collect from current location, adjacent locations
+        collectFromLocation(currentLocation);
+
+        for (Exit exit : currentLocation.getExits()) {
+            collectFromLocation(exit.getDestination());
+        }
+
+
+    }
+
+
+
+    public void collectFromLocation(Location location) {
+
+        List<Item> itemsCopy = new ArrayList<>(location.getItems());
 
         // Collect items from current location
         for (Item item : itemsCopy) {
-            collectedItems.add(item);
-            currentLocation.removeItem(item);
+
+            if (isFruit(item)) {
+                collectedItems.add(item);
+                location.removeItem(item);
+            }
         }
     }
 
@@ -82,6 +98,14 @@ public class Deer extends Animal implements Tamable, Collect {
 
 
 
+    private boolean isFruit(Item item) {
+        String itemName = item.toString().toLowerCase();
+
+        return itemName.contains("apple") ||
+                itemName.contains("hazelnut") ||
+                itemName.contains("yew berry"); }
+
+
     public void giveItems() {
 
         // if animal is tamed, or tamer doesn't exist, or no items
@@ -89,9 +113,15 @@ public class Deer extends Animal implements Tamable, Collect {
             return;
 
 
+
+        System.out.println("Deer gives you " + collectedItems.size() + " fruit(s)!");
+
+
         for (Item item : collectedItems) {
             tamer.addItemToInventory(item);
         }
+
+
 
         collectedItems.clear();
 
@@ -100,7 +130,16 @@ public class Deer extends Animal implements Tamable, Collect {
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 
         if (isTamed) {
+            int itemsBefore = collectedItems.size();
             collectItems(map);
+            giveItems();
+
+            if (collectedItems.size() > itemsBefore) {
+                display.println("Deer collected " + (collectedItems.size() - itemsBefore) +
+                        " fruits!");
+
+            }
+
             giveItems();
 
             //follow the tamer

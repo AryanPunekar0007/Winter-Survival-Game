@@ -10,10 +10,12 @@ public class TameAction extends Action {
 
     private final Tamable target;
     private final Actor tamer;
+    private final Item requiredItem;
 
-    public TameAction(Tamable target, Actor tamer) {
+    public TameAction(Tamable target, Actor tamer, Item requiredItem) {
         this.target = target;
         this.tamer = tamer;
+        this.requiredItem = requiredItem;
     }
 
 
@@ -24,22 +26,23 @@ public class TameAction extends Action {
             return target + " is already tamed!";
         }
 
-        // Look for an apple in the actor's inventory
-        Item appleToRemove = null;
+
+        // Look for the item in inventory
+        Item itemToRemove = null;
         for (Item item : actor.getItemInventory()) {
 
-            if (item.toString().equals("Apple")) {
-                appleToRemove = item;
+            if (item.getClass().equals(requiredItem.getClass())) {
+                itemToRemove = item;
                 break; // stop once apple is found
 
             }
         }
 
-        if (appleToRemove != null) {
-            actor.removeItemFromInventory(appleToRemove);
+        if (itemToRemove != null) {
+            actor.removeItemFromInventory(itemToRemove);
             target.tame(tamer);
 
-            return tamer + " successfully tamed the " + target + " with an apple!";
+            return tamer + " successfully tamed the " + target + " with a " + requiredItem + "!";
         }
 
     return "";
@@ -48,7 +51,7 @@ public class TameAction extends Action {
 
     @Override
     public String menuDescription(Actor actor) {
-        return "Tame " + target + " with an apple";
+        return "Tame " + target + " with a " + requiredItem;
     }
 
 }
