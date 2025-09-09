@@ -7,23 +7,24 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import game.Apple;
 import game.Bite;
 import game.Hazelnut;
 import game.TameAction;
-import game.animals.behaviour.AttackBehaviour;
-import game.animals.behaviour.FollowBehaviour;
-import game.animals.behaviour.Tamable;
-import game.animals.behaviour.WanderBehaviour;
+import game.animals.actions.DefendAction;
+import game.animals.behaviour.*;
 
-public class Wolf extends Animal implements Tamable {
+public class Wolf extends Animal implements Tamable, Hostile {
 
     private boolean isTamed = false;
     private Actor tamer = null;
     private Behaviour followBehaviour = null;
     private final Actor prey;
+    private TamingAbility tamingAbility;
 
 
     public Wolf(Actor prey) {
@@ -33,6 +34,15 @@ public class Wolf extends Animal implements Tamable {
 
         behaviours.put(2, new WanderBehaviour());
         behaviours.put(1, new AttackBehaviour(prey));
+        this.addCapability(TamingAbility.HOSTILE);
+    }
+
+    private void addCapability(TamingAbility tamingAbility) {
+        this.tamingAbility = tamingAbility;
+    }
+
+    private void removeCapability(TamingAbility tamingAbility) {
+        this.tamingAbility = tamingAbility;
     }
 
     @Override
@@ -50,8 +60,14 @@ public class Wolf extends Animal implements Tamable {
         this.tamer = tamer;
         this.followBehaviour = new FollowBehaviour(tamer);
 
+        this.removeCapability(TamingAbility.HOSTILE);
+        this.addCapability(TamingAbility.TAMED);
+
+
         this.behaviours.remove(1);  //remove attack
-        this.behaviours.put(1, followBehaviour);  //addd follow
+
+        this.behaviours.put(1, new DefendBehaviour(tamer));
+        this.behaviours.put(2, followBehaviour);  //addd follow
     }
 
     @Override
@@ -130,17 +146,45 @@ public class Wolf extends Animal implements Tamable {
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
 
-        System.out.println("Checking tame action for animal:");
-        System.out.println("Is tamed: " + isTamed);
-        System.out.println("Player inventory: " + otherActor.getItemInventory());
-        System.out.println("Has apple: " + hasApple(otherActor));
 
-        if (!isTamed && (hasApple(otherActor) || hasHazelnut(otherActor)) ) {
-            System.out.println("Adding TameAction");
+        if (this.hasAbility(TamingAbility.HOSTILE) && (hasApple(otherActor) || hasHazelnut(otherActor)) ) {
+
             Item tamingItem = getTamingItem(otherActor);
             actions.add(new TameAction(this, otherActor, tamingItem));
+
         }
+        if (this.hasAbility(TamingAbility.TAMED)&& otherActor.equals(tamer)) {
+            addCommandActions(actions, otherActor, map);
+        }
+
         return actions;
     }
+
+    private void addCommandActions(ActionList actions, Actor commander, GameMap map) {
+        Location myLocation = map.locationOf(this);
+
+        for (Exit exit : myLocation.getExits()) {
+            Location targetLocation = exit.getDestination();
+
+            if (targetLocation.containsAnActor()) {
+                Actor target = targetLocation.getActor();
+
+                if (isValidAttackTarget(target)) {
+                    actions.add(new DefendAction(this, target, commander));
+                }
+            }
+
+        }
+
+    }
+
+    private boolean isValidAttackTarget(Actor target) {
+        if (target.equals(this) || target.equals(tamer)) {
+            return false;
+        }
+
+        return target.hasAbility(TamingAbility.HOSTILE);
+    }
+
 
 }
