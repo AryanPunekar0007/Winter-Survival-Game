@@ -1,9 +1,10 @@
-package game;
+package game.fruits;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
-import game.animals.behaviour.Tamable;
+import game.player.actions.TamingItem;
+import game.player.abilities.Abilities;
 
 
 public class Apple extends Fruit implements TamingItem {

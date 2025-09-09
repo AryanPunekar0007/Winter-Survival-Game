@@ -1,4 +1,4 @@
-package game;
+package game.animals.actions;
 
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 

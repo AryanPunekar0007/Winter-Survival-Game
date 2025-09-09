@@ -1,11 +1,11 @@
-package game;
+package game.fruits;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
-import edu.monash.fit2099.engine.items.Item;
+import game.player.actions.TamingItem;
 
-public class Hazelnut extends Fruit implements TamingItem{
+public class Hazelnut extends Fruit implements TamingItem {
 
 
     public Hazelnut() {

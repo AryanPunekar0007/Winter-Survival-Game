@@ -1,4 +1,4 @@
-package game;
+package game.player.actions;
 
 public interface TamingItem {
 }

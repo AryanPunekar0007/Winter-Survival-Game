@@ -1,4 +1,4 @@
-package game;
+package game.player.items;
 
 import edu.monash.fit2099.engine.items.Item;
 

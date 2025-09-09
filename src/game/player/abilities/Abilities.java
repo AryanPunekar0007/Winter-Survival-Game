@@ -1,4 +1,4 @@
-package game;
+package game.player.abilities;
 
 /**
  * Use this enum to represent abilities.

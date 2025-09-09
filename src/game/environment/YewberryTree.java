@@ -1,7 +1,7 @@
-package game;
+package game.environment;
 
 import edu.monash.fit2099.engine.items.Item;
-import edu.monash.fit2099.engine.positions.Location;
+import game.fruits.YewBerry;
 
 public class YewberryTree extends Tree {
 

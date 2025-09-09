@@ -11,10 +11,10 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
-import game.Apple;
-import game.Bite;
-import game.Hazelnut;
-import game.TameAction;
+import game.fruits.Apple;
+import game.animals.actions.Bite;
+import game.fruits.Hazelnut;
+import game.player.actions.TameAction;
 import game.animals.actions.DefendAction;
 import game.animals.behaviour.*;
 

@@ -9,10 +9,10 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
-import game.Apple;
-import game.Claw;
-import game.Hazelnut;
-import game.TameAction;
+import game.fruits.Apple;
+import game.animals.actions.Claw;
+import game.fruits.Hazelnut;
+import game.player.actions.TameAction;
 import game.animals.behaviour.*;
 
 public class Bear extends Animal implements Tamable, Hostile {
