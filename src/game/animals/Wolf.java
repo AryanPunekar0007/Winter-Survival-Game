@@ -28,7 +28,7 @@ public class Wolf extends Animal implements Tamable, Hostile {
 
 
     public Wolf(Actor prey) {
-        super("wolf", 'e', 100);
+        super("Wolf", 'e', 100);
 
         this.prey = prey;
 

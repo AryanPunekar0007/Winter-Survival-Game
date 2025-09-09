@@ -20,8 +20,6 @@ public class Player extends Actor {
 
     private int drinkBottle = 5;
 
-    private final HydrationState hydrationState = new HydrationState();
-
 
     /**
      * Constructor.
@@ -77,6 +75,7 @@ public class Player extends Actor {
             if (getHydration() > 20) {
                 this.modifyAttribute(Abilities.HYDRATION, ActorAttributeOperation.UPDATE, 20);
             }
+
         }
     }
 
@@ -111,7 +110,7 @@ public class Player extends Actor {
 
         // implement logic for dead actor
         if (getHydration() <= 0 || getWarmth() <= 0 || !isConscious() ) {
-            display.println("Explorer is unconscious! You lost.");
+            display.println("Explorer is unconscious!");
             System.exit(0);
         }
 
@@ -121,7 +120,7 @@ public class Player extends Actor {
 
 
         // need drinking action
-        if (drinkBottle > 0) {
+        if (getDrinkBottle() > 0) {
             actions.add(new Drink(this));
         }
 

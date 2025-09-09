@@ -25,7 +25,7 @@ public class Bear extends Animal implements Tamable, Hostile {
 
 
     public Bear(Actor prey) {
-        super("bear", 'B', 200);
+        super("Bear", 'B', 200);
         this.prey = prey;
         behaviours.put(2, new WanderBehaviour());
         behaviours.put(1, new AttackBehaviour(prey));

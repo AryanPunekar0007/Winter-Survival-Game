@@ -2,7 +2,9 @@ package game;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 
 import java.util.Random;
 
@@ -13,6 +15,7 @@ import java.util.Random;
 public class Sleep extends Action {
 
     private int turnsLeft;
+    private boolean isFirstTurn = true;
 
     /**
      * Constructs a new sleep action with random duration of 6-10 turns
@@ -23,6 +26,7 @@ public class Sleep extends Action {
     }
 
 
+
     /**
      * Performs the sleep action for one turn and decreases the sleep duration
      * @param actor The actor performing the action.
@@ -31,13 +35,22 @@ public class Sleep extends Action {
      */
     public String execute(Actor actor, GameMap map) {
 
-        if (turnsLeft > 0) {
-            turnsLeft -= 1;
-            return "\nShhh... " + actor + " is sleeping right now. You've got " + turnsLeft + " turns left";
+        if (isFirstTurn) {
+            isFirstTurn = false;
+            return "\nShhh... " + actor + " is sleeping right now. They'll be awake in " + turnsLeft + " turns";
 
         }
 
-        return "";
+        if (turnsLeft > 0) {
+            turnsLeft -= 1;
+
+            if (turnsLeft > 0) {
+                return turnsLeft + " turns left sleeping";
+            } else {
+                return  actor + " is now awake!";
+            }
+        }
+        return  "";
     }
 
 
