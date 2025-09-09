@@ -43,8 +43,8 @@ public class Earth extends World {
 
         //Add animals
         Deer deer = new Deer();
-        Wolf wolf = new Wolf(player);
-        Bear bear = new Bear(player);
+        Wolf wolf = new Wolf();
+        Bear bear = new Bear();
 
 
         //place on map

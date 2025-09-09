@@ -23,18 +23,14 @@ public class Wolf extends Animal implements Tamable, Hostile {
     private boolean isTamed = false;
     private Actor tamer = null;
     private Behaviour followBehaviour = null;
-    private final Actor prey;
     private TamingAbility tamingAbility;
 
 
-    public Wolf(Actor prey) {
+    public Wolf() {
         super("Wolf", 'e', 100);
-
-        this.prey = prey;
-
         behaviours.put(2, new WanderBehaviour());
-        behaviours.put(1, new AttackBehaviour(prey));
-        this.addCapability(TamingAbility.HOSTILE);
+        behaviours.put(1, new AttackBehaviour());
+        this.enableAbility(TamingAbility.HOSTILE);
     }
 
     private void addCapability(TamingAbility tamingAbility) {

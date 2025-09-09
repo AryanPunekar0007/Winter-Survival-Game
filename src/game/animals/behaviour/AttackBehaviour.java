@@ -9,26 +9,23 @@ import game.animals.actions.AttackAction;
 
 public class AttackBehaviour implements Behaviour {
 
-    private Actor prey;
-
-
-    public AttackBehaviour(Actor prey) {
-        this.prey = prey;
-    }
 
     @Override
     public Action generateAction(Actor actor, GameMap map) {
 
         for (Exit exit : map.locationOf(actor).getExits()) {
 
-            if (exit.getDestination().containsAnActor() &&
-                    exit.getDestination().getActor().equals(prey)) {
+            if (exit.getDestination().containsAnActor()) {
+                Actor target = exit.getDestination().getActor();
 
-                    // use attackers weapon
-                    return new AttackAction(prey, actor.getIntrinsicWeapon());
+
+                if (target != actor && target.hasAbility(TamingAbility.HOSTILE)) {
+                    return new AttackAction(target, actor.getIntrinsicWeapon());
+                }
+
             }
 
-        }
+            }
 
         return null;
     }

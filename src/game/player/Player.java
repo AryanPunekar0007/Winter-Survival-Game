@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
+import game.animals.behaviour.TamingAbility;
 import game.player.abilities.Abilities;
 import game.player.actions.BareFist;
 import game.player.actions.Drink;
@@ -38,6 +39,7 @@ public class Player extends Actor {
         this.addItemToInventory(new Bottle());
         this.addNewStatistic(Abilities.HYDRATION, new BaseActorAttribute(20)); // Add hydration
         this.addNewStatistic(Abilities.WARMTH, new BaseActorAttribute(30)); // Add warmth
+        this.enableAbility(TamingAbility.HOSTILE);
     }
 
     /**
