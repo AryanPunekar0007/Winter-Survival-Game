@@ -20,7 +20,6 @@ import game.player.items.Bottle;
  * @author Adrian Kristanto
  */
 public class Player extends Actor {
-    private int hitpoints = 100;
 
     private int drinkBottle = 5;
 
@@ -39,6 +38,7 @@ public class Player extends Actor {
         this.addItemToInventory(new Bottle());
         this.addNewStatistic(Abilities.HYDRATION, new BaseActorAttribute(20)); // Add hydration
         this.addNewStatistic(Abilities.WARMTH, new BaseActorAttribute(30)); // Add warmth
+        this.addNewStatistic(Abilities.HITPOINTS, new BaseActorAttribute(100));
         this.enableAbility(TamingAbility.HOSTILE);
     }
 
@@ -85,6 +85,9 @@ public class Player extends Actor {
     }
 
 
+    public int getHitpoints() {
+        return this.getAttribute(Abilities.HITPOINTS);
+    }
     public int getHydration() {
         return this.getAttribute(Abilities.HYDRATION);
     }
@@ -121,7 +124,7 @@ public class Player extends Actor {
 
 
         // Display stats
-        display.println("Hitpoints: " + hitpoints + " Hydration: " + getHydration() + ", Warmth: " + getWarmth());
+        display.println("Hitpoints: " + getHitpoints() + " Hydration: " + getHydration() + ", Warmth: " + getWarmth());
 
 
         // need drinking action

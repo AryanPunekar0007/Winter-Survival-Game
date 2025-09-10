@@ -15,7 +15,7 @@ public class Drink extends Action {
     /**
      * Player who does the drink action
      */
-    private Player player;
+    private final Player player;
 
     /**
      * Constructs a new drink action for a player

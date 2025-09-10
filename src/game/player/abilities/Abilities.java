@@ -6,5 +6,6 @@ package game.player.abilities;
  */
 public enum Abilities {
     HYDRATION,
-    WARMTH
+    WARMTH,
+    HITPOINTS
 }

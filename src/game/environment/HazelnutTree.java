@@ -7,7 +7,7 @@ public class HazelnutTree extends Tree {
 
     public HazelnutTree() {
 
-        super('A', "Hazeulnut Tree", 1);
+        super('A', "Hazeulnut Tree", 10);
 
     }
 
