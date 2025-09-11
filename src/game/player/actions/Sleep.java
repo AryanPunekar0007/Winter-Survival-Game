@@ -29,7 +29,7 @@ public class Sleep extends Action {
      * Performs the sleep action for one turn and decreases the sleep duration
      * @param actor The actor performing the action.
      * @param map The map the actor is on.
-     * @return
+     * @return null/empty string
      */
     public String execute(Actor actor, GameMap map) {
 
@@ -55,7 +55,7 @@ public class Sleep extends Action {
     /**
      * Displays the action that is happening
      * @param actor The actor performing the action.
-     * @return
+     * @return string to display in menu
      */
     public String menuDescription(Actor actor) {
         return "Sleep on bedroll";
@@ -63,7 +63,7 @@ public class Sleep extends Action {
 
     /**
      * After the sleep turn, it gets the next action to be done
-     * @return
+     * @return null
      */
     public Action getNextAction() {
         if (turnsLeft > 0) {

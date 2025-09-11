@@ -23,7 +23,6 @@ public class Wolf extends Animal implements Tamable, Hostile {
     private boolean isTamed = false;
     private Actor tamer = null;
     private Behaviour followBehaviour = null;
-    private TamingAbility tamingAbility;
 
 
     public Wolf() {
@@ -33,13 +32,6 @@ public class Wolf extends Animal implements Tamable, Hostile {
         this.enableAbility(TamingAbility.HOSTILE);
     }
 
-    private void addCapability(TamingAbility tamingAbility) {
-        this.tamingAbility = tamingAbility;
-    }
-
-    private void removeCapability(TamingAbility tamingAbility) {
-        this.tamingAbility = tamingAbility;
-    }
 
     @Override
     public IntrinsicWeapon getIntrinsicWeapon() {
@@ -60,7 +52,7 @@ public class Wolf extends Animal implements Tamable, Hostile {
         this.addCapability(TamingAbility.TAMED);
 
 
-        this.behaviours.remove(1);  //remove attack
+        this.behaviours.clear();
 
         this.behaviours.put(1, new DefendBehaviour(tamer));
         this.behaviours.put(2, followBehaviour);  //addd follow
@@ -116,16 +108,6 @@ public class Wolf extends Animal implements Tamable, Hostile {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 
-        if (isTamed && followBehaviour != null) {
-            Action followAction = followBehaviour.generateAction(this, map);
-
-            if (followAction != null) {
-                return followAction;
-            }
-
-        }
-
-
         for (Behaviour behaviour : behaviours.values()) {
             Action action = behaviour.generateAction(this, map);
 
@@ -143,43 +125,14 @@ public class Wolf extends Animal implements Tamable, Hostile {
         ActionList actions = super.allowableActions(otherActor, direction, map);
 
 
-        if (this.hasAbility(TamingAbility.HOSTILE) && (hasApple(otherActor) || hasHazelnut(otherActor)) ) {
+        if (!isTamed && (hasApple(otherActor) || hasHazelnut(otherActor)) ) {
 
             Item tamingItem = getTamingItem(otherActor);
             actions.add(new TameAction(this, otherActor, tamingItem));
 
         }
-        if (this.hasAbility(TamingAbility.TAMED)&& otherActor.equals(tamer)) {
-            addCommandActions(actions, otherActor, map);
-        }
 
         return actions;
-    }
-
-    private void addCommandActions(ActionList actions, Actor commander, GameMap map) {
-        Location myLocation = map.locationOf(this);
-
-        for (Exit exit : myLocation.getExits()) {
-            Location targetLocation = exit.getDestination();
-
-            if (targetLocation.containsAnActor()) {
-                Actor target = targetLocation.getActor();
-
-                if (isValidAttackTarget(target)) {
-                    actions.add(new DefendAction(this, target, commander));
-                }
-            }
-
-        }
-
-    }
-
-    private boolean isValidAttackTarget(Actor target) {
-        if (target.equals(this) || target.equals(tamer)) {
-            return false;
-        }
-
-        return target.hasAbility(TamingAbility.HOSTILE);
     }
 
 

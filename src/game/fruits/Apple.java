@@ -30,14 +30,14 @@ public class Apple extends Fruit implements TamingItem {
         if (actor.hasStatistic(Abilities.HYDRATION)) {
             int initialHydration = actor.getAttribute(Abilities.HYDRATION);
 
-            actor.modifyAttribute(Abilities.HYDRATION, ActorAttributeOperation.INCREASE, 2);
+            actor.modifyAttribute(Abilities.HYDRATION, ActorAttributeOperation.INCREASE, 3);
 
             int hydrationGained = actor.getAttribute(Abilities.HYDRATION) - initialHydration;
 
 
             if (hydrationGained > 0) {
 
-                if (result.length() > 0)
+                if (!result.isEmpty())
 
                     result.append(" and ");
 

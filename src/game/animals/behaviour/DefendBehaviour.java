@@ -26,16 +26,17 @@ public class DefendBehaviour implements Behaviour {
         return attackNearbyHostiles(actor, map);
     }
 
-    private boolean hostileToTamer(Actor target) {
-        if (target.equals(target))
+    private boolean hostileToTamer(Actor defender, Actor target) {
+        if (target.equals(tamer) || target.equals(defender)) //tamer or animal itself
             return false;
 
-        //tamed animal
-        if (target.hasAbility(TamingAbility.TAMED)) {
+
+
+        if (target.hasAbility(TamingAbility.TAMED))
             return false;
-        }
 
         return target.hasAbility(TamingAbility.HOSTILE);
+
     }
 
 
@@ -47,7 +48,7 @@ public class DefendBehaviour implements Behaviour {
             if (exit.getDestination().containsAnActor()) {
                 Actor localThreat = exit.getDestination().getActor();
 
-                if (hostileToTamer(localThreat)) {
+                if (hostileToTamer(defender, localThreat)) {
                     return true;
                 }
             }
@@ -66,7 +67,7 @@ public class DefendBehaviour implements Behaviour {
             if (exit.getDestination().containsAnActor()) {
                 Actor threat = exit.getDestination().getActor();
 
-                if (hostileToTamer(threat)) {
+                if (hostileToTamer(defender, threat)) {
                     return new AttackAction(threat, defender.getIntrinsicWeapon());
                 }
             }
@@ -83,7 +84,7 @@ public class DefendBehaviour implements Behaviour {
             if (exit.getDestination().containsAnActor()) {
                 Actor target = exit.getDestination().getActor();
 
-                if (hostileToTamer(target)) {
+                if (hostileToTamer(defender, target)) {
                     return new AttackAction(target, defender.getIntrinsicWeapon());
                 }
             }

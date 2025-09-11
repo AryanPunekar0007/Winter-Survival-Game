@@ -85,6 +85,9 @@ public class Player extends Actor {
     }
 
 
+    /**
+     * @return
+     */
     public int getHitpoints() {
         return this.getAttribute(Abilities.HITPOINTS);
     }

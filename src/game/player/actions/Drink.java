@@ -12,9 +12,6 @@ import game.player.Player;
  */
 public class Drink extends Action {
 
-    /**
-     * Player who does the drink action
-     */
     private final Player player;
 
     /**
@@ -31,7 +28,7 @@ public class Drink extends Action {
      *
      * @param actor The actor performing the action.
      * @param map The map the actor is on.
-     * @return
+     * @return string to show when bottle is empty
      */
     @Override
     public String execute(Actor actor, GameMap map) {
@@ -46,7 +43,7 @@ public class Drink extends Action {
     /**
      * Displays the action that is happening
      * @param actor The actor performing the action.
-     * @return
+     * @return string to display in menu
      */
     @Override
     public String menuDescription(Actor actor) {

@@ -24,7 +24,7 @@ public class Bedroll extends  Item {
      * If an actor is standing on a bedroll, they can sleep
      *
      * @param location the location of the ground on which the item lies
-     * @return
+     * @return sleep action
      */
     @Override
     public ActionList allowableActions(Location location) {

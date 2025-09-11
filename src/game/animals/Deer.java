@@ -114,7 +114,7 @@ public class Deer extends Animal implements Tamable, Collect {
 
 
 
-        System.out.println("Deer gives you " + collectedItems.size() + " fruit(s)!");
+        System.out.println("\nDeer gives you " + collectedItems.size() + " fruit(s)!");
 
 
         for (Item item : collectedItems) {
