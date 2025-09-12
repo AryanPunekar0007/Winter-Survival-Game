@@ -32,7 +32,6 @@ public class Bear extends Animal implements Tamable, Hostile {
 
     private boolean isTamed = false;
     private Actor tamer = null;
-    private Behaviour followBehaviour = null;
     private boolean hasActedThisTurn = false;
 
 
@@ -84,7 +83,8 @@ public class Bear extends Animal implements Tamable, Hostile {
     public void tame(Actor tamer) {
         this.isTamed = true;
         this.tamer = tamer;
-        this.followBehaviour = new FollowBehaviour(tamer);
+
+        Behaviour followBehaviour = new FollowBehaviour(tamer);
 
         this.removeCapability(TamingAbility.HOSTILE);
         this.addCapability(TamingAbility.TAMED);
