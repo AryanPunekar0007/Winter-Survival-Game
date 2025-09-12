@@ -68,7 +68,7 @@ public class Deer extends Animal implements Tamable, Collect {
      *
      *
      *
-     * @param tamer the actor who tamed the bear
+     * @param tamer the actor who tamed the deer
      *
      */
     @Override

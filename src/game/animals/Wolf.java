@@ -95,7 +95,6 @@ public class Wolf extends Animal implements Tamable, Hostile {
 
         this.behaviours.clear();
 
-//        this.behaviours.put(1, new DefendBehaviour(tamer));
         this.behaviours.put(2, followBehaviour);  //addd follow
     }
 
@@ -226,8 +225,6 @@ public class Wolf extends Animal implements Tamable, Hostile {
 
             }
         }
-
-
 
         return actions;
     }

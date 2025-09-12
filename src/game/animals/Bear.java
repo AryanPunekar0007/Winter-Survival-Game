@@ -92,13 +92,9 @@ public class Bear extends Animal implements Tamable, Hostile {
         this.behaviours.clear();
 
 
-//        this.behaviours.put(1, new DefendBehaviour(tamer));
         this.behaviours.put(2, followBehaviour);  //addd follow
     }
 
-    public void setHasActedThisTurn(boolean value) {
-        this.hasActedThisTurn = value;
-    }
 
 
     /**
@@ -227,8 +223,6 @@ public class Bear extends Animal implements Tamable, Hostile {
 
             }
         }
-
-
 
         return actions;
     }
