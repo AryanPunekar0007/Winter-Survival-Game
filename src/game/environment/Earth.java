@@ -57,8 +57,6 @@ public class Earth extends World {
         gameMap.at(4, 4).setGround(new HazelnutTree());
         gameMap.at(10, 3).setGround(new YewberryTree());
 
-        //place on map
-
 
 
     }
