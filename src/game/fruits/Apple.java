@@ -6,13 +6,35 @@ import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import game.player.actions.TamingItem;
 import game.player.abilities.Abilities;
 
-
+/**
+ *
+ * A class to represent an apple item
+ * This class extends Fruit and implements TamingItem
+ *
+ * @author Aryan Punekar
+ * @version 1.0.0
+ *
+ */
 public class Apple extends Fruit implements TamingItem {
 
+    /**
+     *
+     * Constructs an apple item
+     *
+     */
     public Apple() {
         super("Apple", 'a');
     }
 
+
+    /**
+     *
+     *
+     * Consumes the apple, providing health and hydration benefits to the actor
+     *
+     * @param actor the actor consuming the item
+     * @return a string describing the effects
+     */
     @Override
     public String consume(Actor actor) {
         StringBuilder result = new StringBuilder();
@@ -35,11 +57,12 @@ public class Apple extends Fruit implements TamingItem {
             int hydrationGained = actor.getAttribute(Abilities.HYDRATION) - initialHydration;
 
 
+            //if health was also restored
             if (hydrationGained > 0) {
 
                 if (!result.isEmpty())
 
-                    result.append(" and ");
+                    result.append(" and "); // if both health and hydration is gained, append in the MIDDLE
 
                 else result.append(actor).append(" eats an apple and ");
 
