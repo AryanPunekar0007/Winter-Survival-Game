@@ -39,7 +39,7 @@ public class Player extends Actor {
         this.addNewStatistic(Abilities.HYDRATION, new BaseActorAttribute(20)); // Add hydration
         this.addNewStatistic(Abilities.WARMTH, new BaseActorAttribute(30)); // Add warmth
         this.addNewStatistic(Abilities.HITPOINTS, new BaseActorAttribute(100));
-//        this.enableAbility(TamingAbility.HOSTILE);
+        this.enableAbility(TamingAbility.HOSTILE);
     }
 
     /**

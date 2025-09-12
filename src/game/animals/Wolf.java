@@ -216,7 +216,7 @@ public class Wolf extends Animal implements Tamable, Hostile {
 
                     Actor target = exit.getDestination().getActor();
 
-                    if (target.hasAbility(TamingAbility.HOSTILE)) {
+                    if (target != this && target != tamer && target.hasAbility(TamingAbility.HOSTILE)) {
                         actions.add(new DefendAction(this, target, tamer));
 
                     }

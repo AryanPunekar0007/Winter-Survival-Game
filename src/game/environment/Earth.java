@@ -50,11 +50,11 @@ public class Earth extends World {
         //place on map
         gameMap.at(2,3).addActor(deer);
         gameMap.at(4,4).addActor(wolf);
-        gameMap.at(6,6).addActor(bear);
+        gameMap.at(5,5).addActor(bear);
 
         //Add trees
         gameMap.at(2, 2).setGround(new AppleTree());
-        gameMap.at(5, 5).setGround(new HazelnutTree());
+        gameMap.at(6, 6).setGround(new HazelnutTree());
         gameMap.at(10, 3).setGround(new YewberryTree());
 
 
