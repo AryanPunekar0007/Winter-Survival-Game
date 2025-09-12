@@ -11,10 +11,28 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+
+/**
+ *
+ * A behavior class that makes an actor wander randomly to adjacent unoccupied locations.
+ *
+ * @author Aryan Punekar
+ * @version 1.0.0
+ *
+ */
 public class WanderBehaviour implements Behaviour {
-    private final Random num = new Random();
 
-
+    /**
+     *
+     * Generates a movement action to a random unoccupied adjacent location
+     *
+     *
+     *
+     * @param actor the Actor acting
+     * @param map the GameMap containing the Actor
+     * @return a MoveActorAction to an empty adjacent location,
+     * or null if no empty spots available
+     */
     @Override
     public Action generateAction(Actor actor, GameMap map) {
         List<Exit> exits = new ArrayList<>(map.locationOf(actor).getExits());
@@ -33,4 +51,5 @@ public class WanderBehaviour implements Behaviour {
         }
         return null; // no free exits
     }
+
 }

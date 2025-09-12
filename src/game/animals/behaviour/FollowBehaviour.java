@@ -16,32 +16,6 @@ public class FollowBehaviour implements Behaviour {
         this.target = target;
     }
 
-        //USED AI FOR THIS
-    private Action findMoveTowardTarget(Location current, Location target, GameMap map) {
-
-        int bestDistance = calculateDistance(current, target);
-        Action bestAction = null;
-
-        for (Exit exit : current.getExits()) {
-            Location destination = exit.getDestination();
-
-
-            int newDistance = calculateDistance(destination, target);
-
-            if (newDistance < bestDistance) {
-                bestDistance = newDistance;
-                bestAction = new MoveActorAction(destination, exit.getName());
-            }
-
-        }
-
-        return bestAction;
-
-
-    }
-
-
-    //USED AI FOR THIS
     private int calculateDistance(Location loc1, Location loc2) {
 
         return Math.abs(loc1.x() - loc2.x()) + Math.abs(loc1.y() - loc2.y());

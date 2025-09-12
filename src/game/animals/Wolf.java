@@ -18,12 +18,28 @@ import game.player.actions.TameAction;
 import game.animals.actions.DefendAction;
 import game.animals.behaviour.*;
 
+/**
+ *
+ * Wolf class that represents an animal that can be either hostile or tamed.
+ * Implements tamable and hostile interfaces
+ * They can be tamed with either apples or hazelnuts
+ *
+ * @author Aryan Punekar
+ * @version 1.0.0
+ *
+ */
 public class Wolf extends Animal implements Tamable, Hostile {
 
     private boolean isTamed = false;
     private Actor tamer = null;
     private Behaviour followBehaviour = null;
 
+
+    /**
+     *
+     * Constructs a wolf animal
+     *
+     */
 
     public Wolf() {
         super("Wolf", 'e', 100);
@@ -33,16 +49,40 @@ public class Wolf extends Animal implements Tamable, Hostile {
     }
 
 
+    /**
+     * Gets wolf weapon
+     *
+     * @return bite weapon
+     */
     @Override
     public IntrinsicWeapon getIntrinsicWeapon() {
         return new Bite();
     }
 
+
+    /**
+     *
+     * Checks if the wolf is tamed
+     *
+     * @return true if tamed, false otherwise
+     *
+     */
     @Override
     public boolean isTamed() {
         return isTamed;
     }
 
+
+    /**
+     *
+     * Tames the wolf, making it friendly to the tamer and changing its behaviors
+     * Removes hostile behavior and adds defensive/follow behaviors.
+     *
+     *
+     *
+     * @param tamer the actor who tamed the bear
+     *
+     */
     public void tame(Actor tamer) {
         this.isTamed = true;
         this.tamer = tamer;
@@ -58,6 +98,14 @@ public class Wolf extends Animal implements Tamable, Hostile {
         this.behaviours.put(2, followBehaviour);  //addd follow
     }
 
+
+    /**
+     *
+     * Gets the actor who tamed the wolf
+     *
+     *
+     * @return the actor who tamed the wolf
+     */
     @Override
     public Actor getTamer() {
         return tamer;
@@ -105,6 +153,21 @@ public class Wolf extends Animal implements Tamable, Hostile {
 
     }
 
+
+    /**
+     *
+     * Determines the wolf's next action based on its current state
+     * Uses different behaviors depending on whether it's tamed or hostile
+     *
+     *
+     * @param actions collection of possible Actions for this Actor
+     * @param lastAction The Action this Actor took last turn. Can do
+     * interesting things in conjunction with Action.getNextAction()
+     * @param map the map containing the Actor
+     * @param display the I/O object to which messages may be written
+     * @return the action to be performed this turn
+     */
+
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 
@@ -120,6 +183,17 @@ public class Wolf extends Animal implements Tamable, Hostile {
 
     }
 
+
+    /**
+     *
+     * Returns actions that other actors can perform on this bear
+     * Allows attacking (if hostile) and taming (if untamed and actor has fruit)
+     *
+     * @param otherActor the Actor that might be performing attack
+     * @param direction String representing the direction of the other Actor
+     * @param map current GameMap
+     * @return list of allowable actions
+     */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
