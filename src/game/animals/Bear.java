@@ -33,6 +33,7 @@ public class Bear extends Animal implements Tamable, Hostile {
     private boolean isTamed = false;
     private Actor tamer = null;
     private Behaviour followBehaviour = null;
+    private boolean hasActedThisTurn = false;
 
 
     /**
@@ -91,8 +92,12 @@ public class Bear extends Animal implements Tamable, Hostile {
         this.behaviours.clear();
 
 
-        this.behaviours.put(1, new DefendBehaviour(tamer));
+//        this.behaviours.put(1, new DefendBehaviour(tamer));
         this.behaviours.put(2, followBehaviour);  //addd follow
+    }
+
+    public void setHasActedThisTurn(boolean value) {
+        this.hasActedThisTurn = value;
     }
 
 
@@ -169,17 +174,16 @@ public class Bear extends Animal implements Tamable, Hostile {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 
+        if (hasActedThisTurn) {
 
-        for (Behaviour behaviour : behaviours.values()) {
-            Action action = behaviour.generateAction(this, map);
+            // Bear already acted skip turn
+            hasActedThisTurn = false;
 
-            //if tamed, follow and defend
-            if (action != null) {
-                return action;
-            }
+            return new DoNothingAction();
+
         }
 
-        return new DoNothingAction();
+        return super.playTurn(actions, lastAction, map, display);
 
     }
 
@@ -204,6 +208,27 @@ public class Bear extends Animal implements Tamable, Hostile {
             actions.add(new TameAction(this, otherActor, tamingItem));
 
         }
+
+        //FOR COMMANDING
+        if (isTamed && otherActor.equals(tamer)) {
+            Location bearLocation = map.locationOf(this);
+
+            for (Exit exit : bearLocation.getExits()) {
+                if (exit.getDestination().containsAnActor()) {
+
+                    Actor target = exit.getDestination().getActor();
+
+                    if (target.hasAbility(TamingAbility.HOSTILE)) {
+                        actions.add(new DefendAction(this, target, tamer));
+
+                    }
+                }
+
+
+            }
+        }
+
+
 
         return actions;
     }

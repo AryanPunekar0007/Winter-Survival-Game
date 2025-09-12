@@ -22,8 +22,6 @@ public class FollowBehaviour implements Behaviour {
 
     }
 
-
-
     @Override
     public Action generateAction(Actor actor, GameMap map) {
         Location actorLocation = map.locationOf(actor);

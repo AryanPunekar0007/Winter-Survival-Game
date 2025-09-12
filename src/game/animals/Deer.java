@@ -10,12 +10,9 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.animals.behaviour.*;
 import game.fruits.Apple;
 import game.player.actions.TameAction;
-import game.animals.behaviour.Collect;
-import game.animals.behaviour.FollowBehaviour;
-import game.animals.behaviour.Tamable;
-import game.animals.behaviour.WanderBehaviour;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,6 +45,7 @@ public class Deer extends Animal implements Tamable, Collect {
     public Deer() {
         super("Deer", 'd', 50);
         behaviours.put(1, new WanderBehaviour());
+        this.enableAbility(TamingAbility.HOSTILE);
     }
 
     /**

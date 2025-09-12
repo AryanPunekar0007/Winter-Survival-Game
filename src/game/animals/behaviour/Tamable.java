@@ -9,6 +9,5 @@ public interface Tamable {
     void tame(Actor actor); //tame animal
 
     Actor getTamer();   //get tamer of animal
-    boolean hasAbility(TamingAbility ability);
 
 }

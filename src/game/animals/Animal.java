@@ -8,7 +8,6 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.animals.actions.AttackAction;
 import game.animals.behaviour.TamingAbility;
@@ -70,7 +69,7 @@ public abstract class Animal extends Actor {
      * @param ability the ability
      * @return true if it has, false otherwise
      */
-    public boolean hasAbility(TamingAbility ability) {
+    private boolean hasAbility(TamingAbility ability) {
         return capabilities.contains(ability);
     }
 

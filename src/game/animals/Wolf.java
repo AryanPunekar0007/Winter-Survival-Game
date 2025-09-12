@@ -33,6 +33,7 @@ public class Wolf extends Animal implements Tamable, Hostile {
     private boolean isTamed = false;
     private Actor tamer = null;
     private Behaviour followBehaviour = null;
+    private boolean hasActedThisTurn = false;
 
 
     /**
@@ -94,7 +95,7 @@ public class Wolf extends Animal implements Tamable, Hostile {
 
         this.behaviours.clear();
 
-        this.behaviours.put(1, new DefendBehaviour(tamer));
+//        this.behaviours.put(1, new DefendBehaviour(tamer));
         this.behaviours.put(2, followBehaviour);  //addd follow
     }
 
@@ -171,15 +172,16 @@ public class Wolf extends Animal implements Tamable, Hostile {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 
-        for (Behaviour behaviour : behaviours.values()) {
-            Action action = behaviour.generateAction(this, map);
+        if (hasActedThisTurn) {
 
-            if (action != null) {
-                return action;
-            }
+            // Bear already acted skip turn
+            hasActedThisTurn = false;
+
+            return new DoNothingAction();
+
         }
 
-        return new DoNothingAction();
+        return super.playTurn(actions, lastAction, map, display);
 
     }
 
@@ -198,7 +200,7 @@ public class Wolf extends Animal implements Tamable, Hostile {
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
 
-
+        // If wolf not tamed AND actor has fruit, add tame option
         if (!isTamed && (hasApple(otherActor) || hasHazelnut(otherActor)) ) {
 
             Item tamingItem = getTamingItem(otherActor);
@@ -206,8 +208,28 @@ public class Wolf extends Animal implements Tamable, Hostile {
 
         }
 
+        //FOR COMMANDING
+        if (isTamed && otherActor.equals(tamer)) {
+            Location bearLocation = map.locationOf(this);
+
+            for (Exit exit : bearLocation.getExits()) {
+                if (exit.getDestination().containsAnActor()) {
+
+                    Actor target = exit.getDestination().getActor();
+
+                    if (target.hasAbility(TamingAbility.HOSTILE)) {
+                        actions.add(new DefendAction(this, target, tamer));
+
+                    }
+                }
+
+
+            }
+        }
+
+
+
         return actions;
     }
-
 
 }
