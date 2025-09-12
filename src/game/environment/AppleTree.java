@@ -22,7 +22,7 @@ public class AppleTree extends Tree {
      */
     public AppleTree() {
 
-        super('T', "Apple Tree", 3);
+        super('T', "Apple Tree", 4); //every 3 turns
 
     }
 

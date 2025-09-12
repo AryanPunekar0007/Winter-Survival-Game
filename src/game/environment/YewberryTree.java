@@ -22,7 +22,7 @@ public class YewberryTree extends Tree {
      */
     public YewberryTree() {
 
-        super('Y', "Yewberry Tree", 5);
+        super('Y', "Yewberry Tree", 6); //every 5
 
     }
 

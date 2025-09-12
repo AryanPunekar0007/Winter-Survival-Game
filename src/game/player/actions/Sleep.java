@@ -9,6 +9,10 @@ import java.util.Random;
 /**
  * An Action that allows an actor to sleep
  * Continues to run until there are no turns left
+ *
+ * @author Aryan Punekar
+ * @version 1.0.0
+ *
  */
 public class Sleep extends Action {
 

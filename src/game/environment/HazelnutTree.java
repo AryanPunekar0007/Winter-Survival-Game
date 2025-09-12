@@ -23,7 +23,7 @@ public class HazelnutTree extends Tree {
      */
     public HazelnutTree() {
 
-        super('A', "Hazeulnut Tree", 10);
+        super('A', "Hazeulnut Tree", 11); //every 10
 
     }
 

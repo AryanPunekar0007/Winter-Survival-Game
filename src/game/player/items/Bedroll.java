@@ -9,6 +9,10 @@ import game.player.actions.Sleep;
 /**
  * A Bedroll item that allows an Actor to sleep when dropped
  * It is portable and is represented by the character '='
+ *
+ * @author Aryan Punekar
+ * @version 1.0.0
+ *
  */
 public class Bedroll extends  Item {
 

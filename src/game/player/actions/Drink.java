@@ -9,6 +9,10 @@ import game.player.Player;
 /**
  * An Action that allows an actor to drink
  * Checks if the bottle has water, and if it does, then drinks it
+ *
+ * @author Aryan Punekar
+ * @version 1.0.0
+ *
  */
 public class Drink extends Action {
 

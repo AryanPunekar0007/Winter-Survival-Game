@@ -49,7 +49,7 @@ public class Tree extends Ground {
         super.tick(location);
         turnCounter++;
 
-        if (turnCounter % dropInterval == 0) {  // based on tree
+        if (turnCounter % dropInterval == 0) {  // differs based on tree
             dropFruitInSurroundings(location);
         }
 
