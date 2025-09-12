@@ -1,4 +1,4 @@
-package game;
+package game.player.abilities;
 
 /**
  * Use this enum to represent abilities.
@@ -6,5 +6,6 @@ package game;
  */
 public enum Abilities {
     HYDRATION,
-    WARMTH
+    WARMTH,
+    HITPOINTS
 }

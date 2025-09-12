@@ -1,20 +1,22 @@
-package game;
+package game.player.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.player.Player;
 
 
 /**
  * An Action that allows an actor to drink
  * Checks if the bottle has water, and if it does, then drinks it
+ *
+ * @author Aryan Punekar
+ * @version 1.0.0
+ *
  */
 public class Drink extends Action {
 
-    /**
-     * Player who does the drink action
-     */
-    private Player player;
+    private final Player player;
 
     /**
      * Constructs a new drink action for a player
@@ -30,7 +32,7 @@ public class Drink extends Action {
      *
      * @param actor The actor performing the action.
      * @param map The map the actor is on.
-     * @return
+     * @return string to show when bottle is empty
      */
     @Override
     public String execute(Actor actor, GameMap map) {
@@ -45,7 +47,7 @@ public class Drink extends Action {
     /**
      * Displays the action that is happening
      * @param actor The actor performing the action.
-     * @return
+     * @return string to display in menu
      */
     @Override
     public String menuDescription(Actor actor) {

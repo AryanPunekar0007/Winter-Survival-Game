@@ -1,6 +1,7 @@
-package game;
+package game.ui;
 
 import edu.monash.fit2099.engine.displays.Display;
+import game.environment.Earth;
 
 public class Application {
     public static void main(String[] args) {

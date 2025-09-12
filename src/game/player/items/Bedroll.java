@@ -1,16 +1,18 @@
-package game;
+package game.player.items;
 
-import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
-import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.player.actions.Sleep;
 
 
 /**
  * A Bedroll item that allows an Actor to sleep when dropped
  * It is portable and is represented by the character '='
+ *
+ * @author Aryan Punekar
+ * @version 1.0.0
+ *
  */
 public class Bedroll extends  Item {
 
@@ -26,7 +28,7 @@ public class Bedroll extends  Item {
      * If an actor is standing on a bedroll, they can sleep
      *
      * @param location the location of the ground on which the item lies
-     * @return
+     * @return sleep action
      */
     @Override
     public ActionList allowableActions(Location location) {

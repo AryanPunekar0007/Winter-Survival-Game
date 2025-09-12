@@ -1,26 +1,27 @@
-package game;
+package game.player;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.displays.Display;
-import edu.monash.fit2099.engine.items.DropAction;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
+import game.animals.behaviour.TamingAbility;
+import game.player.abilities.Abilities;
+import game.player.actions.BareFist;
+import game.player.actions.Drink;
+import game.player.items.Bedroll;
+import game.player.items.Bottle;
 
 /**
  * Class representing the Player.
  * @author Adrian Kristanto
  */
 public class Player extends Actor {
-    private int hitpoints = 100;
 
     private int drinkBottle = 5;
-
-    private final HydrationState hydrationState = new HydrationState();
 
 
     /**
@@ -37,11 +38,13 @@ public class Player extends Actor {
         this.addItemToInventory(new Bottle());
         this.addNewStatistic(Abilities.HYDRATION, new BaseActorAttribute(20)); // Add hydration
         this.addNewStatistic(Abilities.WARMTH, new BaseActorAttribute(30)); // Add warmth
+        this.addNewStatistic(Abilities.HITPOINTS, new BaseActorAttribute(100));
+        this.enableAbility(TamingAbility.HOSTILE);
     }
 
     /**
      * Gets the current amount of water in the obttle
-     * @return
+     * @return drink bottle
      */
     public int getDrinkBottle() {
         return drinkBottle;
@@ -50,7 +53,6 @@ public class Player extends Actor {
 
     /**
      * Decreases the players hydration level by one each turn (unless sleeping)
-     *
      * Increase thirst level, which in turn decreases hydration
      */
     public void decreaseHydration() {
@@ -77,14 +79,37 @@ public class Player extends Actor {
             if (getHydration() > 20) {
                 this.modifyAttribute(Abilities.HYDRATION, ActorAttributeOperation.UPDATE, 20);
             }
+
         }
     }
 
 
+    /**
+     *
+     * Getter for hitpoints
+     *
+     * @return hitpoints
+     */
+    public int getHitpoints() {
+        return this.getAttribute(Abilities.HITPOINTS);
+    }
+
+    /**
+     *
+     * Getter for hydration
+     *
+     * @return hydration
+     */
     public int getHydration() {
         return this.getAttribute(Abilities.HYDRATION);
     }
 
+    /**
+     *
+     * Getter for warmth level
+     *
+     * @return warmth level
+     */
     public int getWarmth() {
         return this.getAttribute(Abilities.WARMTH);
     }
@@ -101,7 +126,7 @@ public class Player extends Actor {
      * interesting things in conjunction with Action.getNextAction()
      * @param map the map containing the Actor
      * @param display the I/O object to which messages may be written
-     * @return
+     * @return main menu
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
@@ -111,17 +136,17 @@ public class Player extends Actor {
 
         // implement logic for dead actor
         if (getHydration() <= 0 || getWarmth() <= 0 || !isConscious() ) {
-            display.println("Explorer is unconscious! You lost.");
+            display.println("Explorer is unconscious!");
             System.exit(0);
         }
 
 
         // Display stats
-        display.println("Hitpoints: " + hitpoints + " Hydration: " + getHydration() + ", Warmth: " + getWarmth());
+        display.println("Hitpoints: " + getHitpoints() + " Hydration: " + getHydration() + ", Warmth: " + getWarmth());
 
 
         // need drinking action
-        if (drinkBottle > 0) {
+        if (getDrinkBottle() > 0) {
             actions.add(new Drink(this));
         }
 
