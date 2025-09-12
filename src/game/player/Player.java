@@ -44,7 +44,7 @@ public class Player extends Actor {
 
     /**
      * Gets the current amount of water in the obttle
-     * @return
+     * @return drink bottle
      */
     public int getDrinkBottle() {
         return drinkBottle;
@@ -53,7 +53,6 @@ public class Player extends Actor {
 
     /**
      * Decreases the players hydration level by one each turn (unless sleeping)
-     *
      * Increase thirst level, which in turn decreases hydration
      */
     public void decreaseHydration() {
@@ -86,15 +85,31 @@ public class Player extends Actor {
 
 
     /**
-     * @return
+     *
+     * Getter for hitpoints
+     *
+     * @return hitpoints
      */
     public int getHitpoints() {
         return this.getAttribute(Abilities.HITPOINTS);
     }
+
+    /**
+     *
+     * Getter for hydration
+     *
+     * @return hydration
+     */
     public int getHydration() {
         return this.getAttribute(Abilities.HYDRATION);
     }
 
+    /**
+     *
+     * Getter for warmth level
+     *
+     * @return warmth level
+     */
     public int getWarmth() {
         return this.getAttribute(Abilities.WARMTH);
     }
@@ -111,7 +126,7 @@ public class Player extends Actor {
      * interesting things in conjunction with Action.getNextAction()
      * @param map the map containing the Actor
      * @param display the I/O object to which messages may be written
-     * @return
+     * @return main menu
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
